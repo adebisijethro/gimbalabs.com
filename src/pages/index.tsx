@@ -10,6 +10,7 @@ import {
   Play,
 } from "lucide-react";
 import { CodeCopyBlock } from "~/components/site/CodeCopyBlock";
+import { HeroProgramIcons } from "~/components/site/HeroProgramIcons";
 import { HoneycombBackground } from "~/components/site/HoneycombBackground";
 import { Quadrant2x2, Selector4x1, type QuadrantItem } from "~/components/site/QuadrantGrid";
 import { SiteLayout } from "~/components/site/SiteLayout";
@@ -284,7 +285,7 @@ export default function HomePage() {
       {/* 1. #HOME — Telemyr Gallery Hero over Visible Honeycomb Grid */}
       <section
         id="home"
-        className="flex min-h-[calc(100vh-112px)] flex-col items-center justify-between px-6 py-12 text-center sm:px-10 sm:py-16"
+        className="relative flex min-h-[calc(100vh-112px)] flex-col items-center justify-between overflow-visible px-6 py-12 text-center sm:px-10 sm:py-16"
       >
         <div className="h-4" aria-hidden="true" />
 
@@ -305,69 +306,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Telemyr-inspired 4-column minimalist glyph strip routing down the page */}
-          <div className="gl-enter gl-enter-2 mt-16 grid w-full max-w-[880px] grid-cols-2 gap-8 sm:mt-20 sm:grid-cols-4 sm:gap-10">
-            {[
-              {
-                id: "pbl",
-                label: "Project-Based Learning",
-                icon: (
-                  <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden="true">
-                    <circle cx="20" cy="20" r="8" fill="#008578" />
-                    <circle cx="32" cy="20" r="10.5" fill="#001E64" />
-                    <circle cx="44" cy="20" r="8" fill="#00C3B4" />
-                  </svg>
-                ),
-              },
-              {
-                id: "plutus",
-                label: "Plutus PBL",
-                icon: (
-                  <svg viewBox="0 0 48 48" className="h-11 w-11" aria-hidden="true">
-                    <circle cx="24" cy="24" r="15" fill="none" stroke="#001E64" strokeWidth="9" strokeDasharray="18 5" />
-                    <circle cx="24" cy="24" r="4" fill="#00C3B4" />
-                  </svg>
-                ),
-              },
-              {
-                id: "dandelion",
-                label: "Dandelion APIs",
-                icon: (
-                  <svg viewBox="0 0 48 48" className="h-11 w-11" fill="none" stroke="#001E64" strokeWidth="2" aria-hidden="true">
-                    <line x1="24" y1="6" x2="24" y2="42" />
-                    <line x1="6" y1="24" x2="42" y2="24" />
-                    <line x1="11" y1="11" x2="37" y2="37" />
-                    <line x1="37" y1="11" x2="11" y2="37" />
-                    <circle cx="24" cy="24" r="5" fill="#00C3B4" />
-                  </svg>
-                ),
-              },
-              {
-                id: "calendar",
-                label: "Playground & Calendar",
-                icon: (
-                  <svg viewBox="0 0 64 40" className="h-10 w-16" aria-hidden="true">
-                    <circle cx="14" cy="24" r="7" fill="#001E64" />
-                    <circle cx="29" cy="19" r="7.5" fill="#008578" />
-                    <circle cx="44" cy="14" r="7" fill="#00C3B4" />
-                    <circle cx="50" cy="27" r="7" fill="#001E64" />
-                  </svg>
-                ),
-              },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollTo(item.id)}
-                className="group flex flex-col items-center gap-3 py-2 text-center transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#001E64]"
-              >
-                <span className="transition-transform group-hover:scale-105">{item.icon}</span>
-                <span className="text-xs font-medium text-[#0F172A] group-hover:text-[#001E64]">
-                  {item.label}
-                </span>
-              </button>
-            ))}
-          </div>
+          {/* Iconsax hero strip with staggered birth, living idle motion & Telemyr grain burst */}
+          <HeroProgramIcons onSelectSection={scrollTo} />
         </div>
 
         <div className="gl-enter gl-enter-3 mt-12 flex flex-col items-center gap-4">
